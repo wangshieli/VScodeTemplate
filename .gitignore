@@ -1,0 +1,6 @@
+build/
+.vscode/
+*.user
+*.autosave
+.vs/
+CMakeSettings.json

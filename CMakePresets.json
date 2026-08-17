@@ -1,0 +1,66 @@
+{
+    "version": 6,
+    "cmakeMinimumRequired": {
+        "major": 3,
+        "minor": 22,
+        "patch": 0
+    },
+    "configurePresets": [
+        {
+            "name": "msvc2022-x64-debug",
+            "displayName": "MSVC2022 x64 Debug",
+            "description": "Use MSVC2022 x64 toolchain with Debug build type",
+            "generator": "Visual Studio 17 2022",
+            "binaryDir": "${sourceDir}/build/${presetName}",
+            "installDir": "${sourceDir}/install/${presetName}",
+            "architecture": {
+                "value": "x64"
+            },
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug",
+                "CMAKE_CXX_STANDARD": "17",
+                "CMAKE_CXX_STANDARD_REQUIRED": "ON",
+                "CMAKE_TOOLCHAIN_FILE": "d:/Software/vcpkg/vcpkg/scripts/buildsystems/vcpkg.cmake",
+                "CMAKE_PREFIX_PATH": "d:/Software/Qt6/Qt6.8.3/6.8.3/msvc2022_64"                
+            }
+        },
+        {
+            "name": "msvc2022-x64-release",
+            "displayName": "MSVC2022 x64 Release",
+            "description": "Use MSVC2022 x64 toolchain with Release build type",
+            "generator": "Visual Studio 17 2022",
+            "binaryDir": "${sourceDir}/build/${presetName}",
+            "installDir": "${sourceDir}/install/${presetName}",
+            "architecture": {
+                "value": "x64"
+            },
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release",
+                "CMAKE_CXX_STANDARD": "17",
+                "CMAKE_CXX_STANDARD_REQUIRED": "ON",
+                "CMAKE_TOOLCHAIN_FILE": "d:/Software/vcpkg/vcpkg/scripts/buildsystems/vcpkg.cmake",
+                "CMAKE_PREFIX_PATH": "d:/Software/Qt6/Qt6.8.3/6.8.3/msvc2022_64"                
+            }
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "msvc2022-x64-build-debug",
+            "displayName": "Build Debug",
+            "configurePreset": "msvc2022-x64-debug",
+            "configuration": "Debug",
+            "targets": [
+                "ALL_BUILD"
+            ]
+        },
+        {
+            "name": "msvc2022-x64-build-release",
+            "displayName": "Build Release",
+            "configurePreset": "msvc2022-x64-release",
+            "configuration": "Release",
+            "targets": [
+                "ALL_BUILD"
+            ]
+        }
+    ]
+}
